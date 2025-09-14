@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Cart</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list *ngFor="let cartItem of cartService.getItems()">
+    <ion-item>
+      <ion-thumbnail slot="start">
+        <img [src]="cartItem.item.image" />
+      </ion-thumbnail>
+
+      <ion-label>
+        <h2>{{ cartItem.item.name }}</h2>
+        <p>${{ cartItem.item.price }}</p>
+
+        <ion-button size="small" (click)="decrease(cartItem.item)">-</ion-button>
+        <span class="ion-padding-horizontal">{{ cartItem.quantity }}</span>
+        <ion-button size="small" (click)="increase(cartItem.item)">+</ion-button>
+      </ion-label>
+
+      <ion-button color="danger" (click)="remove(cartItem.item)">
+        Remove
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ion-card *ngIf="cartService.getItems().length > 0">
+    <ion-card-header>
+      <ion-card-title>Total: ${{ total() }}</ion-card-title>
+    </ion-card-header>
+  </ion-card>
+
+  <ion-card *ngIf="cartService.getItems().length === 0">
+    <ion-card-header>
+      <ion-card-title>Your cart is empty 🍽️</ion-card-title>
+    </ion-card-header>
+  </ion-card>
+</ion-content>

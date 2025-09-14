@@ -1,0 +1,59 @@
+<ion-content class="ion-padding">
+
+  <!-- Search Bar -->
+  <ion-searchbar [(ngModel)]="searchQuery" placeholder="Search..." color="dark"></ion-searchbar>
+
+  <!-- Menu Grid -->
+  <ion-grid>
+    @if(filteredItems.length > 0) {
+    <ion-row>
+        <ion-col size="6" size-md="4" *ngFor="let item of filteredItems">
+          <div class="menu-card" [style.background]="item.color">
+            
+            <!-- Big Code -->
+            <div class="big-code">{{ item.code }}</div>
+          </div>
+
+          <!-- Item Name -->
+          <div class="item-name">{{ item.name }}</div>
+
+          <!-- Footer: Price + Add Button -->
+          <div class="card-footer">
+            <div class="price">${{ item.price.toFixed(2) }}</div>
+            <button class="add-btn" (click)="addToCart(item)">
+              +
+            </button>
+          </div>
+        </ion-col>
+      </ion-row>
+    } @else {
+    <!-- No Items -->
+    <ng-template #noItems>
+      <div class="no-items">No items found</div>
+    </ng-template>
+    }
+  
+  </ion-grid>
+</ion-content>
+
+<!-- Fixed Orders Timeline -->
+<div class="order-timeline">
+  <span class="label">Today</span>
+  <div class="bar">
+    <div *ngFor="let segment of timelineSegments"
+         class="segment"
+         [style.background]="segment.color"
+         [style.flex]="segment.share">
+    </div>
+  </div>
+</div>
+
+<!-- Floating Button to Open Cart -->
+<ion-fab vertical="bottom" horizontal="end" slot="fixed">
+  <ion-fab-button (click)="toggleCart()">
+    <ion-icon name="cart-outline"></ion-icon>
+  </ion-fab-button>
+</ion-fab>
+
+<!-- 🛒 Cart Drawer -->
+<app-cart-drawer [isOpen]="isCartOpen"></app-cart-drawer>

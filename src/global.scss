@@ -1,0 +1,81 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+
+.app-shell {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+app-sidebar {
+  height: 100vh;
+  z-index: 1000;
+}
+
+.main-content {
+  flex: 1;
+  height: 100vh;
+  overflow-y: auto;
+  // background: #000;
+  padding: 1.5rem;
+}
+
+ion-searchbar {
+  --background: #2a2a2a !important;   // dark gray background
+  --color: #fff;           // text color
+  --placeholder-color: #aaa; // lighter placeholder
+  --icon-color: #aaa;      // search icon color
+  --border-radius: 30px;   // pill shape
+  --box-shadow: none;
+  --cancel-button-color: #fff;
+
+  padding: 0 8px;          // reduce padding
+  height: 44px;            // fixed height like Figma
+  margin-bottom: 1rem;
+}
+
+.ion-color.sc-ion-searchbar-ios-h .searchbar-input.sc-ion-searchbar-ios {
+  background: #2a2a2a !important; 
+}
+
+.ion-color.sc-ion-searchbar-md-h .searchbar-input.sc-ion-searchbar-md {
+    background: #2a2a2a !important; 
+    width: 400px;
+}

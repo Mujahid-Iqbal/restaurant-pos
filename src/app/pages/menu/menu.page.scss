@@ -1,0 +1,112 @@
+ion-searchbar {
+  --background: #2a2a2a;   // dark gray background
+  --color: #fff;           // text color
+  --placeholder-color: #aaa; // lighter placeholder
+  --icon-color: #aaa;      // search icon color
+  --border-radius: 30px;   // pill shape
+  --box-shadow: none;
+  --cancel-button-color: #fff;
+
+  padding: 0 8px;          // reduce padding
+  height: 44px;            // fixed height like Figma
+  margin-bottom: 1rem;
+}
+
+
+.menu-card {
+  border-radius: 22px;
+  width: 100%;
+  aspect-ratio: 1 / 1; // square shape
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .big-code {
+    font-size: 7rem;
+    font-weight: 900;
+    color: #000;
+  }
+}
+
+.item-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff; // text outside card, white for dark bg
+  margin-top: 8px;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  margin-bottom: 6px;
+
+  .price {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .add-btn {
+    background: #2e2e2e;
+    border: none;
+    border-radius: 25px;
+    width: 42px;
+    height: 28px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+  }
+}
+
+/* White cards fix */
+.menu-card[style*="background: #ffffff"] {
+  .big-code {
+    color: #000 !important;
+  }
+}
+
+
+.no-items {
+  text-align: center;
+  margin-top: 3rem;
+  font-size: 1.2rem;
+  color: #aaa;
+}
+
+
+.order-timeline {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px 40px 60px 40px;
+  background: #0f0f0f; // match sidebar/cart
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 999;
+
+  .label {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .bar {
+    flex: 1;
+    display: flex;
+    height: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #2b2b2b;
+  }
+
+  .segment {
+    height: 100%;
+  }
+}
+

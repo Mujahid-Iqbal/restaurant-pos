@@ -1,0 +1,168 @@
+.sidebar-container {
+  position: relative;
+}
+.sidebar-wrapper {
+  position: fixed;        // ⬅️ lock it to the left
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #0f0f0f;
+  border-top-right-radius: 24px;
+  border-bottom-right-radius: 24px;
+  transition: transform 0.3s ease;
+  z-index: 1000;          // stay above main content
+}
+.sidebar-wrapper.closed {
+  transform: translateX(-100%);
+}
+
+.sidebar-toggle-btn {
+  position: fixed;
+  top: 30px;
+  z-index: 9999;
+  background-color: #ffb400;
+  border: none;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+
+  ion-icon {
+    font-size: 22px;
+    color: #000;
+  }
+
+   /* Default: when sidebar is open */
+  left: 200px;
+
+  &.closed {
+    left: 10px; /* Shift closer to screen edge */
+  }
+}
+
+.menu-card {
+  background-color: #1b1b1b;
+  border-radius: 24px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1; // ⬅️ THIS makes it stretch to fill space above cashier
+  min-height: 0; // Allow shrink inside flex parent
+  overflow-y: auto; // Optional scroll support if content grows
+  margin-bottom: 20px;
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+
+  .top-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; // tighter spacing
+  }
+
+  .bottom-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 40px; // big gap between Drinks & Service
+  }
+
+  .nav-item {
+    --background: transparent;
+    border-radius: 12px;
+    color: white;
+    // padding-left: 10px;
+
+    ion-icon {
+      font-size: 18px;
+    }
+
+    &.selected {
+      background-color: #292929;
+
+      ion-label {
+        color: #ffb400;
+      }
+
+      ion-icon {
+        color: #ffb400;
+      }
+    }
+  }
+}
+
+
+
+.cashier-card {
+  background-color: #1b1b1b;
+  border-radius: 24px;
+  padding: 16px;
+  color: white;
+
+  .cashier-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 12px;
+  }
+
+  .cashier-profile {
+    display: flex;
+    align-items: center;
+    background-color: #292929;
+    border-radius: 12px;
+    padding: 10px;
+    margin-bottom: 12px;
+
+    img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+
+    .status {
+      font-size: 12px;
+      color: #ffb400;
+    }
+  }
+
+  .cashier-avatars {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+    }
+
+    ion-icon {
+      font-size: 20px;
+      color: #fff;
+    }
+  }
+}

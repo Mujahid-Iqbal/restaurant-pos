@@ -1,0 +1,18 @@
+.app-shell {
+  display: flex !important;
+  height: 100vh !important;
+  width: 100vw !important;
+  overflow: hidden !important;
+}
+
+app-sidebar {
+  flex-shrink: 0 !important; /* sidebar keeps its fixed width */
+}
+
+.main-content {
+  flex: 1;
+  background: #000 !important;
+  overflow-y: auto !important;
+  display: block !important;   /* don’t force flex */
+  padding: 16px !important;    /* restore spacing */
+}

@@ -1,0 +1,59 @@
+<div class="cart-drawer" [class.open]="isOpen">
+  <div class="cart-header">
+    <h2>Order #95</h2>
+    <div class="payment-method">
+      <ion-icon name="qr-code-outline"></ion-icon>
+      <span>E-Wallet</span>
+      <ion-icon name="chevron-down-outline"></ion-icon>
+    </div>
+  </div>
+
+  <div class="cart-content">
+    <div class="cart-item" *ngFor="let cartItem of cartService.getItems()">
+      <div class="item-left">
+        <div class="item-icon" [style.background]="cartItem.item.color">
+          <!-- <ion-icon [name]="cartItem.item.icon"></ion-icon> -->
+        </div>
+        <div class="item-info">
+          <h3>{{ cartItem.item.name }}</h3>
+        </div>
+      </div>
+
+      <div class="item-controls">
+        <div class="qty-control">
+          <button (click)="decrease(cartItem.item)">−</button>
+          <span>{{ cartItem.quantity }}</span>
+          <button (click)="increase(cartItem.item)">+</button>
+        </div>
+        <span class="item-price">${{ (cartItem.item.price * cartItem.quantity).toFixed(2) }}</span>
+      </div>
+    </div>
+
+    <!-- Totals -->
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>${{ total().toFixed(2) }}</span>
+      </div>
+      <div class="summary-row discount">
+        <span>Discount</span>
+        <span>- ${{ discount().toFixed(2) }}</span>
+      </div>
+      <div class="summary-row total">
+        <strong>Total pay</strong>
+        <strong>${{ finalTotal() }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer buttons -->
+  <div class="cart-footer">
+    <button class="back-btn" (click)="closeCart()">
+      <ion-icon name="arrow-undo-outline"></ion-icon>
+    </button>
+    <button class="share-btn">
+      <ion-icon name="qr-code-outline"></ion-icon>
+      Share QR code
+    </button>
+  </div>
+</div>
